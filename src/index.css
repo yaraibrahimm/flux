@@ -1,0 +1,201 @@
+/* ─── Flux global design tokens ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:    #F6F1E9;
+  --paper-d:  #EEE8DB;
+  --paper-dd: #E4DCCF;
+  --ink:      #1C1A17;
+  --ink2:     #4B4540;
+  --ink3:     #8C857A;
+  --ink4:     #C8C0B4;
+  --navy:     #1B3A52;
+  --navy-lt:  #D4E3EE;
+  --red:      #8A2400;
+  --red-lt:   #F4E7E2;
+  --amber:    #7B5100;
+  --amber-lt: #F4ECD8;
+  --green:    #1B4A24;
+  --green-lt: #E2F0E4;
+  --rule:     #D2CABD;
+  --serif:    'Libre Baskerville', Georgia, serif;
+  --sans:     'DM Sans', system-ui, sans-serif;
+  --sidebar:  240px;
+}
+
+html { font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────── */
+.shell { display: flex; min-height: 100vh; width: 100%; }
+
+/* ─── Sidebar ─────────────────────────────────────────────────────────── */
+.sidebar {
+  background: var(--ink);
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar); height: 100vh;
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto;
+}
+.sb-logo { padding: 32px 28px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sb-wordmark {
+  font-family: var(--serif); font-size: 22px; font-weight: 700;
+  color: #F6F1E9; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 11px;
+}
+.sb-logo-img { width: 34px; height: 34px; object-fit: contain; filter: brightness(0) invert(1); }
+.sb-tag { font-size: 10px; color: rgba(140,133,122,0.75); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+.sb-section { padding: 20px 18px 8px; }
+.sb-lbl { font-size: 9px; letter-spacing: 0.17em; text-transform: uppercase; color: rgba(140,133,122,0.6); padding: 0 10px; margin-bottom: 6px; }
+.nav-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; cursor: pointer;
+  font-size: 14px; font-weight: 300;
+  color: rgba(246,241,233,0.55);
+  transition: all 0.13s; border: none; background: none;
+  width: 100%; text-align: left; font-family: var(--sans);
+  border-radius: 3px; margin-bottom: 2px;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.07); color: #F6F1E9; }
+.nav-btn.active { background: rgba(255,255,255,0.12); color: #F6F1E9; font-weight: 500; }
+.nb-ico { width: 16px; height: 16px; opacity: 0.55; flex-shrink: 0; }
+.nav-btn.active .nb-ico { opacity: 1; }
+.sb-foot { margin-top: auto; padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 10px; color: rgba(140,133,122,0.5); line-height: 1.8; }
+
+/* ─── Main ─────────────────────────────────────────────────────────────── */
+.main { margin-left: var(--sidebar); flex: 1; min-height: 100vh; display: flex; flex-direction: column; width: calc(100% - var(--sidebar)); min-width: 0; }
+
+/* ─── Topbar ────────────────────────────────────────────────────────────── */
+.topbar {
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+  padding: 0 48px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50; width: 100%;
+}
+.bc { font-size: 13px; color: var(--ink3); }
+.bc strong { color: var(--ink); font-weight: 500; }
+.tb-r { display: flex; align-items: center; gap: 14px; }
+.store-tag { font-size: 11px; letter-spacing: 0.07em; padding: 6px 16px; border: 1px solid var(--rule); background: var(--paper-d); color: var(--ink2); border-radius: 2px; font-weight: 400; }
+.month-nav { display: flex; align-items: center; gap: 8px; }
+.month-nav button { width: 32px; height: 32px; border: 1px solid var(--rule); background: var(--paper-d); color: var(--ink); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.12s; border-radius: 2px; }
+.month-nav button:hover { background: var(--ink); color: #F6F1E9; }
+.month-display { font-family: var(--serif); font-style: italic; font-size: 15px; min-width: 110px; text-align: center; }
+.pred-badge { background: var(--navy-lt); border: 1px solid #B4CAD8; color: var(--navy); font-size: 10px; padding: 3px 10px; border-radius: 10px; font-weight: 500; }
+
+/* ─── Content ─────────────────────────────────────────────────────────── */
+.content { padding: 40px 48px; flex: 1; width: 100%; max-width: 100%; }
+
+/* ─── Page header ─────────────────────────────────────────────────────── */
+.ph { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); display: flex; align-items: flex-end; justify-content: space-between; }
+.ph-title { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.ph-sub { font-size: 13px; color: var(--ink3); margin-top: 5px; }
+.ph-meta { font-size: 12px; color: var(--ink3); text-align: right; font-family: var(--serif); font-style: italic; }
+
+/* ─── KPI strip ─────────────────────────────────────────────────────────── */
+.kpi-row { display: grid; grid-template-columns: repeat(5,1fr); border: 1px solid var(--rule); margin-bottom: 28px; background: white; }
+.kpi { padding: 24px 24px 20px; border-right: 1px solid var(--rule); text-align: center; }
+.kpi:last-child { border-right: none; }
+.kpi-lbl { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+.kpi-val { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1; letter-spacing: -0.02em; }
+.kpi-sub { font-size: 12px; margin-top: 8px; }
+.up { color: #1B4A24; } .dn { color: #8A2400; } .warn { color: #7B5100; }
+
+/* ─── Grids ──────────────────────────────────────────────────────────────── */
+.g2    { display: grid; grid-template-columns: 1fr 1fr;           gap: 24px; margin-bottom: 24px; width: 100%; }
+.g3    { display: grid; grid-template-columns: 1fr 1fr 1fr;       gap: 24px; margin-bottom: 24px; width: 100%; }
+.g6040 { display: grid; grid-template-columns: 60fr 40fr;         gap: 24px; margin-bottom: 24px; width: 100%; }
+.gsim  { display: grid; grid-template-columns: 280px 1fr;         gap: 24px; margin-bottom: 24px; width: 100%; }
+
+/* ─── Cards ──────────────────────────────────────────────────────────────── */
+.card { background: white; border: 1px solid var(--rule); width: 100%; min-width: 0; overflow: hidden; }
+.mb   { margin-bottom: 24px; }
+.ch   { padding: 16px 24px 14px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.ct   { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); font-weight: 500; }
+.cb   { padding: 24px; }
+
+/* ─── Tags ────────────────────────────────────────────────────────────────── */
+.tag  { display: inline-flex; align-items: center; font-size: 10px; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 2px; font-weight: 400; }
+.t-r  { background: var(--red-lt);   color: var(--red);   border: 1px solid #E8C2B4; }
+.t-a  { background: var(--amber-lt); color: var(--amber); border: 1px solid #E8D8B0; }
+.t-g  { background: var(--green-lt); color: var(--green); border: 1px solid #B5D8BB; }
+.t-b  { background: var(--navy-lt);  color: var(--navy);  border: 1px solid #B4CAD8; }
+.t-n  { background: var(--paper-dd); color: var(--ink2);  border: 1px solid var(--rule); }
+
+/* ─── Table ───────────────────────────────────────────────────────────────── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-weight: 500; padding: 12px 16px; border-bottom: 1px solid var(--rule); text-align: left; background: var(--paper-d); white-space: nowrap; }
+.tbl td { padding: 13px 16px; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: var(--paper-d); }
+.tbl .pn { font-weight: 500; color: var(--ink); font-size: 13px; }
+
+/* ─── Risk bar ────────────────────────────────────────────────────────────── */
+.rb-wrap  { display: flex; align-items: center; gap: 10px; min-width: 100px; }
+.rb-track { flex: 1; height: 5px; background: var(--paper-dd); }
+.rb-fill  { height: 100%; transition: width 0.4s; }
+.rb-lbl   { font-size: 12px; min-width: 36px; text-align: right; font-weight: 500; }
+
+/* ─── Chart wrappers ──────────────────────────────────────────────────────── */
+.cw    { position: relative; width: 100%; }
+.h180  { height: 200px; }
+.h220  { height: 240px; }
+.h260  { height: 280px; }
+.h300  { height: 320px; }
+.h340  { height: 360px; }
+
+/* ─── Legend ──────────────────────────────────────────────────────────────── */
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.leg-i  { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink3); }
+.leg-sq { width: 11px; height: 11px; flex-shrink: 0; }
+
+/* ─── Footer bar ──────────────────────────────────────────────────────────── */
+.fbar        { background: var(--paper-d); border-top: 1px solid var(--rule); padding: 12px 18px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); }
+.fbar strong { font-family: var(--serif); font-weight: 700; color: var(--ink); }
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+.act-btn         { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; padding: 7px 16px; border: 1px solid var(--rule); background: none; cursor: pointer; color: var(--ink2); font-family: var(--sans); transition: all 0.12s; border-radius: 2px; white-space: nowrap; }
+.act-btn:hover   { background: var(--ink); color: #F6F1E9; border-color: var(--ink); }
+.act-btn.primary { background: var(--navy); color: white; border-color: var(--navy); }
+.act-btn.primary:hover { background: #0f2233; }
+.act-btn.danger  { background: var(--red); color: white; border-color: var(--red); }
+
+/* ─── Before/After grid ───────────────────────────────────────────────────── */
+.ba-grid { display: grid; grid-template-columns: 1fr 2px 1fr; }
+.ba-sep  { background: var(--rule); }
+
+/* ─── Confidence bar ──────────────────────────────────────────────────────── */
+.conf-bar-wrap  { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.conf-bar-track { flex: 1; height: 7px; background: var(--paper-dd); }
+.conf-bar-fill  { height: 100%; transition: width 0.5s; }
+
+/* ─── Input ───────────────────────────────────────────────────────────────── */
+.inp        { width: 100%; padding: 10px 14px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--sans); font-size: 14px; color: var(--ink); outline: none; border-radius: 2px; }
+.inp:focus  { border-color: var(--navy); }
+select.inp  { cursor: pointer; }
+label.lbl   { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink3); display: block; margin-bottom: 6px; }
+
+/* ─── Slider ──────────────────────────────────────────────────────────────── */
+input[type=range] { width: 100%; height: 3px; -webkit-appearance: none; appearance: none; background: var(--rule); outline: none; cursor: pointer; margin-top: 6px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--ink); border-radius: 0; cursor: pointer; }
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: var(--ink); border-radius: 0; border: none; cursor: pointer; }
+
+/* ─── Pill buttons ────────────────────────────────────────────────────────── */
+.pill-btn    { font-size: 11px; padding: 5px 14px; border: 1px solid var(--rule); background: none; color: var(--ink2); cursor: pointer; font-family: var(--sans); transition: all 0.12s; border-radius: 2px; margin-bottom: 3px; margin-right: 3px; }
+.pill-btn.on { background: var(--ink); color: #F6F1E9; border-color: var(--ink); }
+
+/* ─── Misc ────────────────────────────────────────────────────────────────── */
+.sdiv { border: none; border-top: 1px solid var(--rule); margin: 28px 0; }
+.pred-stripe { background: repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(27,58,82,0.04) 6px,rgba(27,58,82,0.04) 12px); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper-d); }
+::-webkit-scrollbar-thumb { background: var(--ink4); }
